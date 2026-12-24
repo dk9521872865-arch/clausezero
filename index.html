@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClauseZero — Zero-Leak Private Contract, Offer &amp; Trap Analyzer</title>
+  <meta name="description" content="Check job offers, freelance contracts, rent leases, insurance policies, tax notices &amp; scam messages 100% privately in your browser. Zero uploads. Automatic Aadhaar, PAN, SSN &amp; card redaction. India + Global." />
+  <meta name="keywords" content="private contract analyzer, zero upload document scanner, redact Aadhaar PAN before ChatGPT, job offer letter trap checker India, freelance contract red flags, rent agreement hidden clauses checklist, GST notice explainer, scam loan message checker, DPDP GDPR private AI" />
+  <meta name="author" content="Dharmendra" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0F6B54" />
+  <meta name="referrer" content="no-referrer" />
+
+  <link rel="canonical" href="https://clausezero.vercel.app/" />
+  <link rel="alternate" hreflang="en-IN" href="https://clausezero.vercel.app/" />
+  <link rel="alternate" hreflang="en" href="https://clausezero.vercel.app/" />
+  <link rel="alternate" hreflang="x-default" href="https://clausezero.vercel.app/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ClauseZero" />
+  <meta property="og:title" content="ClauseZero — Read Every Clause. Leak Zero Bytes." />
+  <meta property="og:description" content="Zero-upload contract, job offer, rent lease, insurance, tax notice &amp; scam analyzer. Auto-masks Aadhaar, PAN, SSN, bank accounts &amp; cards inside browser RAM. Built for India &amp; Global." />
+  <meta property="og:url" content="https://clausezero.vercel.app/" />
+  <meta property="og:image" content="https://clausezero.vercel.app/assets/og-image.jpg" />
+  <meta property="og:image:alt" content="ClauseZero privacy glass filter redacting sensitive document lines locally" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ClauseZero — Zero-Leak Private Contract &amp; Trap Analyzer" />
+  <meta name="twitter:description" content="Inspect contracts, job offers, leases &amp; suspicious messages locally with 0 bytes uploaded. English + Hinglish explanations." />
+  <meta name="twitter:image" content="https://clausezero.vercel.app/assets/og-image.jpg" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <!-- Structured Data: WebApplication, Organization & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ClauseZero",
+        "url": "https://clausezero.vercel.app/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web Browser (Windows, macOS, Linux, Android, iOS)",
+        "description": "100% browser-native, zero-upload contract, job offer, lease, insurance, tax notice, and scam analyzer with automatic Aadhaar, PAN, SSN, GSTIN, UPI, IBAN, and card redaction.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Dharmendra"
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "ClauseZero",
+        "url": "https://clausezero.vercel.app/",
+        "founder": {
+          "@type": "Person",
+          "name": "Dharmendra"
+        },
+        "sameAs": [
+          "https://nuload.vercel.app",
+          "https://atspulse-ai.vercel.app",
+          "https://dd-billbook.vercel.app",
+          "https://rekonsheet.vercel.app"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does ClauseZero upload my contract, Aadhaar, PAN, or SSN to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Core parsing, PII masking, trap detection, missing-clause checks, redline comparison, and reply drafting all run 100% inside your browser RAM with zero server uploads. You can verify this anytime in your browser DevTools Network tab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I safely use ChatGPT, Claude, or Gemini on a confidential contract?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run your document through ClauseZero first. It automatically replaces emails, phone numbers, Aadhaar, PAN, GSTIN, UPI IDs, SSN, IBANs, credit cards, URLs, and custom names with safe tokens inside your browser, then generates a scrubbed prompt you can copy without leaking private identifiers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ClauseZero work for both India and Global documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It covers India-specific risks (training bonds, 90-day notice traps, non-competes, security deposit forfeits, GST/DRC-01 notices, UPI advance-fee scams, Aadhaar/PAN/GSTIN masking) as well as Global standards (US/UK/EU/CA freelance Net-90 terms, uncapped indemnity, IP assignment before payment, SSN/IBAN masking)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is ClauseZero a replacement for a licensed lawyer or chartered accountant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ClauseZero is an educational risk-awareness and privacy redaction tool designed to help you spot common red flags, ask sharper questions, and protect private data before signing. For high-value disputes or formal filings, always consult a qualified lawyer or CA/CPA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my pasted documents stored in cookies or localStorage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ClauseZero does not store your documents in cookies, localStorage, sessionStorage, or any remote database. Closing the tab or clicking Wipe Memory clears everything immediately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#studio" class="skip-link">Skip to Document Analyzer</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="ClauseZero Home">
+        <img src="/favicon.svg" alt="ClauseZero logo mark" class="brand-mark" width="30" height="30" />
+        <span>ClauseZero</span>
+        <span class="brand-sub">0-UPLOAD</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <a href="#studio">Analyzer</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#playbooks">Guides</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/security.html">Security</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="integrity-meter" title="Live document bytes transmitted from this browser session">
+          <span class="integrity-dot" aria-hidden="true"></span>
+          <span id="integrityText">0 KB uploaded • local RAM</span>
+        </div>
+        <button type="button" class="btn-danger-ghost" id="btnWipeHeader" title="Immediately wipe all text and results from RAM">Wipe</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">India + Global • Browser-Native Privacy Shield</p>
+          <h1>Read every clause.<br />Leak zero bytes.</h1>
+          <p class="hero-lead">
+            Before you sign a job offer, freelance contract, rent lease, insurance policy, tax notice, or reply to a suspicious message — inspect hidden traps and auto-mask Aadhaar, PAN, SSN, bank accounts &amp; cards <strong>100% locally inside your browser RAM.</strong>
+          </p>
+          <div class="hero-ctas">
+            <a href="#studio" class="btn btn-primary btn-lg">Inspect Document Free</a>
+            <button type="button" class="btn btn-secondary btn-lg" data-sample="india_job">Try Sample Job Offer</button>
+            <a href="/security.html" class="btn btn-ghost">Verify Zero-Upload Proof →</a>
+          </div>
+          <div class="trust-strip" aria-label="Privacy guarantees">
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              0 KB Server Upload
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              No Account • No Trackers
+            </span>
+            <span class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              DPDP • GDPR • CCPA Aligned
+            </span>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <img src="/assets/shield-prism.jpg" alt="Architectural frosted glass inspection prism over a folded paper contract" width="520" height="520" fetchpriority="high" />
+          <figcaption class="hero-visual-caption">
+            <span>LOCAL RAM INSPECTION</span>
+            <span>EN + HINGLISH</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive Studio -->
+    <section class="section-compact" id="studio" aria-label="ClauseZero Interactive Analyzer Studio">
+      <div class="container">
+        <div class="studio-shell">
+          <div class="studio-topbar">
+            <div class="studio-tabs" role="tablist" aria-label="Workspace Tools">
+              <button type="button" class="tab-btn active" data-tab="analyze" role="tab">1. Analyze &amp; Mask PII</button>
+              <button type="button" class="tab-btn" data-tab="compare" role="tab">2. Compare Revisions (Redline)</button>
+              <button type="button" class="tab-btn" data-tab="ai" role="tab">3. Safe AI Prompt / BYOK</button>
+            </div>
+
+            <div class="studio-controls-right">
+              <div class="lang-toggle" role="group" aria-label="Explanation Language">
+                <button type="button" data-lang-btn="en" class="active">English</button>
+                <button type="button" data-lang-btn="hi">Hinglish</button>
+              </div>
+              <button type="button" class="btn-danger-ghost" id="btnWipe">Wipe Memory</button>
+            </div>
+          </div>
+
+          <div class="studio-body">
+            <!-- TAB 1: ANALYZE & MASK -->
+            <div class="studio-panel active" id="panel-analyze">
+              <div class="samples-row">
+                <span class="samples-label">Try instant sample:</span>
+                <button type="button" class="sample-chip" data-sample="india_job">India Job Offer</button>
+                <button type="button" class="sample-chip" data-sample="global_freelance">Global Freelance</button>
+                <button type="button" class="sample-chip" data-sample="rent_lease">Rent Agreement</button>
+                <button type="button" class="sample-chip" data-sample="insurance_policy">Health Insurance</button>
+                <button type="button" class="sample-chip" data-sample="gst_notice">GST / Tax Notice</button>
+                <button type="button" class="sample-chip" data-sample="scam_message">Loan / WhatsApp Scam</button>
+              </div>
+
+              <div class="analyzer-grid">
+                <div>
+                  <div class="dropzone" id="dropzone">
+                    <div class="dropzone-info">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F6B54" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+                      <div>
+                        <p class="dropzone-title">Drop PDF, DOCX, TXT, MD, or CSV — never leaves your device</p>
+                        <p class="dropzone-sub">Parsed purely in browser memory (max 12 MB). Scanned PDFs? Paste text below.</p>
+                      </div>
+                    </div>
+                    <input type="file" id="fileInput" class="sr-only" accept=".pdf,.docx,.txt,.md,.csv,.log,.json" />
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnBrowseFile">Choose File</button>
+                  </div>
+
+                  <div class="textarea-wrap">
+                    <label for="docInput" class="sr-only">Document text to analyze and redact locally</label>
+                    <textarea
+                      id="docInput"
+                      class="doc-textarea"
+                      placeholder="Paste any contract, job offer email, lease clause, insurance terms, GST/tax notice, or suspicious WhatsApp message here…&#10;&#10;Nothing you paste is ever uploaded, logged, or stored."
+                    ></textarea>
+                  </div>
+
+                  <div class="input-meta-bar">
+                    <span id="inputStats">0 words • 0 chars</span>
+                    <span>Encrypted in RAM? Even better: never transmitted.</span>
+                  </div>
+                  <div id="fileStatus" class="file-status" aria-live="polite"></div>
+                </div>
+
+                <!-- Privacy Shield Controls -->
+                <aside class="shield-panel" aria-label="PII Redaction Shield Controls">
+                  <h2 class="shield-panel-title">
+                    <span>Zero-Leak PII Shield</span>
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--emerald)">AUTO</span>
+                  </h2>
+                  <p class="shield-panel-desc">Choose which sensitive details are automatically masked before export or AI review.</p>
+
+                  <div class="field-group">
+                    <label for="jurisdictionSelect" class="field-label">Jurisdiction Context</label>
+                    <select id="jurisdictionSelect" class="field-select">
+                      <option value="auto">Auto-Detect (India + Global)</option>
+                      <option value="india">India (DPDP / Contract Act / GST)</option>
+                      <option value="global">Global (US / UK / EU / Canada)</option>
+                    </select>
+                  </div>
+
+                  <div class="redaction-toggles">
+                    <label class="check-pill"><input type="checkbox" data-redact-key="aadhaar" checked /> Aadhaar</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="pan" checked /> PAN Card</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="gstin" checked /> GSTIN</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="upi" checked /> UPI IDs</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="ifsc" checked /> IFSC Code</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="ssn" checked /> US SSN</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="iban" checked /> IBAN</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="card" checked /> Card No. (Luhn)</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="bank_acc" checked /> Bank Account</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="phone" checked /> Phone</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="email" checked /> Emails</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="url" checked /> URLs / Links</label>
+                    <label class="check-pill"><input type="checkbox" data-redact-key="postal" checked /> PIN / ZIP</label>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="customRedactInput" class="field-label">Custom Names / Companies to Mask</label>
+                    <input
+                      type="text"
+                      id="customRedactInput"
+                      class="field-input"
+                      placeholder="e.g. Rohan Verma, BharatScale"
+                    />
+                  </div>
+
+                  <div class="shield-actions">
+                    <button type="button" class="btn btn-primary btn-lg" id="btnAnalyze">Run Zero-Upload Audit</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnRedactOnly">Redact PII Only (Safe Copy)</button>
+                    <div class="shortcut-hint">Shortcut: Ctrl / Cmd + Enter</div>
+                  </div>
+                </aside>
+              </div>
+
+              <!-- Dynamic Results Output -->
+              <div class="results-section" id="resultsArea" aria-live="polite"></div>
+            </div>
+
+            <!-- TAB 2: COMPARE REVISIONS -->
+            <div class="studio-panel" id="panel-compare">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">
+                <div>
+                  <h2 style="margin:0 0 4px;font-size:18px">Sneaky Revision &amp; Redline Checker</h2>
+                  <p style="margin:0;font-size:13.5px;color:var(--ink-muted)">Paste the original clause and revised version side-by-side to catch every hidden word changed before signing.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnSampleDiff">Load Sample Revision</button>
+              </div>
+
+              <div class="compare-grid">
+                <div>
+                  <label for="diffOld" class="field-label">Original Version</label>
+                  <textarea id="diffOld" class="doc-textarea" style="min-height:190px" placeholder="Paste original contract or clause text…"></textarea>
+                </div>
+                <div>
+                  <label for="diffNew" class="field-label">Revised Version (After Negotiation)</label>
+                  <textarea id="diffNew" class="doc-textarea" style="min-height:190px" placeholder="Paste updated contract or clause text…"></textarea>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+                <button type="button" class="btn btn-primary" id="btnRunDiff">Compare Word-by-Word</button>
+                <span id="diffStats" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)"></span>
+              </div>
+              <div id="diffOutput" class="diff-output" aria-live="polite"></div>
+            </div>
+
+            <!-- TAB 3: SAFE AI PROMPT & BYOK -->
+            <div class="studio-panel" id="panel-ai">
+              <h2 style="margin:0 0 6px;font-size:18px">Safe AI Prompt Pack &amp; Optional BYOK Deep-Dive</h2>
+              <p style="margin:0 0 14px;font-size:13.5px;color:var(--ink-secondary)">
+                Use any external AI (ChatGPT, Claude, Gemini) <strong>without leaking personal identifiers.</strong> Below is a pre-built prompt containing <em>only</em> your locally redacted document.
+              </p>
+
+              <div class="byok-notice">
+                <strong>Radical Honesty Notice:</strong> By default ClauseZero makes <strong>zero external AI calls</strong>. Copying the prompt below is 100% free and offline. Only if you explicitly paste your own API key and tick the consent box will your browser send the <em>redacted</em> text directly to OpenAI or Google Gemini (never through our servers, never stored).
+              </div>
+
+              <label for="safeAiPromptBox" class="field-label">Zero-Leak Scrubbed Prompt (Ready to Copy)</label>
+              <textarea id="safeAiPromptBox" class="draft-textarea" style="min-height:200px;margin-bottom:12px" placeholder="Run a scan in Tab 1 first — your scrubbed, PII-safe AI prompt will appear here automatically."></textarea>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px">
+                <button type="button" class="btn btn-primary" id="btnCopyPrompt">Copy Scrubbed Prompt (Free &amp; Safe)</button>
+              </div>
+
+              <div style="border-top:1px solid var(--border);padding-top:18px">
+                <h3 style="margin:0 0 10px;font-size:15px">Optional: Run Directly With Your Own API Key (RAM Only)</h3>
+                <div class="byok-grid">
+                  <div>
+                    <label for="byokProvider" class="field-label">Provider</label>
+                    <select id="byokProvider" class="field-select">
+                      <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+                      <option value="openai">OpenAI (gpt-4o-mini)</option>
+                    </select>
+                  </div>
+                  <div style="grid-column: span 2">
+                    <label for="byokKey" class="field-label">Your API Key (kept strictly in RAM, never saved)</label>
+                    <input type="password" id="byokKey" class="field-input" autocomplete="off" placeholder="Paste key here only for this session…" />
+                  </div>
+                </div>
+                <label class="check-pill" style="margin-bottom:12px">
+                  <input type="checkbox" id="byokConsent" />
+                  <span>I understand this sends ONLY the redacted text above directly from my browser to my selected provider.</span>
+                </label>
+                <button type="button" class="btn btn-secondary" id="btnRunByok">Run Deep Analysis With My Key</button>
+                <div id="byokOutput" class="diff-output" style="margin-top:14px;font-size:13.5px">Run a scan first, then either copy the safe scrubbed prompt (free) or run with your own API key.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works / 3 Core Pillars -->
+    <section class="section section-rule" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Architectural Trust</p>
+          <h2>Built for the documents people are afraid to upload.</h2>
+          <p>Most AI tools demand logins and upload your salary, tax IDs, bank numbers, and family records to remote servers. ClauseZero flips the model.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <p class="pillar-num">01 / LOCAL REDACTION</p>
+            <h3>Automatic Browser-RAM PII Shield</h3>
+            <p>Detects and masks Aadhaar, PAN, GSTIN, UPI IDs, IFSC, US SSN, IBAN, Luhn-verified credit cards, phone numbers, emails, URLs, postal codes, and custom names before anything leaves RAM.</p>
+          </article>
+          <article class="pillar-card">
+            <p class="pillar-num">02 / TRAP DETECTION</p>
+            <h3>Deterministic Rules, Zero Hallucinations</h3>
+            <p>Every warning cites the exact quoted text from your document — covering training bonds, non-competes, Net-90 traps, deposit forfeits, room-rent sub-limits, GST deadlines &amp; scam pressure tactics.</p>
+          </article>
+          <article class="pillar-card">
+            <p class="pillar-num">03 / IMMEDIATE ACTION</p>
+            <h3>Replies, Checklists &amp; Redline Diff</h3>
+            <p>Don't just spot problems — solve them. Generate polite, firm, or Hinglish negotiation drafts, check missing clauses, catch sneaky revisions, and export a clean print-ready PDF audit report.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section section-rule">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Honest Comparison</p>
+          <h2>Why privacy-first beats blind cloud uploads.</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Security &amp; Value Check</th>
+                <th class="col-best">ClauseZero (Local RAM)</th>
+                <th>Generic Cloud AI Chatbots</th>
+                <th>Random Free PDF Sites</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Raw File Sent to Server</td>
+                <td class="col-best">0 bytes — stays on device</td>
+                <td>Uploaded &amp; logged on remote servers</td>
+                <td>Uploaded to unknown third-party hosts</td>
+              </tr>
+              <tr>
+                <td>Aadhaar / PAN / SSN / Card Masking</td>
+                <td class="col-best">Built-in automatic Luhn + regex shield</td>
+                <td>None (you leak raw IDs)</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td>India + Global Trap Rules</td>
+                <td class="col-best">Bonds, GST notices, leases, Net-90, scams</td>
+                <td>Generic guesses, varies by prompt</td>
+                <td>No analysis</td>
+              </tr>
+              <tr>
+                <td>English + Hinglish Output</td>
+                <td class="col-best">Instant 1-click toggle</td>
+                <td>Requires manual prompting</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Mandatory Login / Paywall</td>
+                <td class="col-best">Zero login required</td>
+                <td>Account required + monthly fee</td>
+                <td>Watermarks or 1-file daily limits</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO Playbooks / Guides Hub -->
+    <section class="section section-rule" id="playbooks">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Real-World Protection Guides</p>
+          <h2>Common traps every family, student &amp; founder should check.</h2>
+          <p>Tap any guide to load a realistic dummy document and inspect every hidden clause live.</p>
+        </div>
+
+        <div class="guides-grid">
+          <article class="guide-card">
+            <div>
+              <h3>Job Offer Letter Red Flags (India)</h3>
+              <p>Spot 24-month training bonds, withheld relieving letters, 90-day notice without buyout, discretionary variable CTC, and weekend IP grabs before resigning your current role.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="india_job">Inspect Sample Offer →</button>
+          </article>
+          <article class="guide-card">
+            <div>
+              <h3>Freelance &amp; Agency Contract Traps</h3>
+              <p>Prevent unlimited revisions, Net-90 pay-when-paid delays, IP transfer before payment, uncapped personal indemnity, and worldwide industry bans.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="global_freelance">Inspect Freelance Contract →</button>
+          </article>
+          <article class="guide-card">
+            <div>
+              <h3>Rent &amp; Lease Hidden Clauses</h3>
+              <p>Protect your security deposit from arbitrary painting deductions, 15%+ annual hikes, one-sided lock-ins, landlord entry without notice, and structural repair traps.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="rent_lease">Inspect Lease Agreement →</button>
+          </article>
+          <article class="guide-card">
+            <div>
+              <h3>Health Insurance Claim Rejections</h3>
+              <p>Catch room-rent sub-limits that slash surgery payouts via proportionate deduction, 20% co-payments, 48-month PED waiting periods, and consumables exclusions.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="insurance_policy">Inspect Policy Clause →</button>
+          </article>
+          <article class="guide-card">
+            <div>
+              <h3>GST &amp; Tax Notice Checklist</h3>
+              <p>Understand Section 73 vs 74 exposure, 18% interest, strict response deadlines, and DIN verification steps so you respond accurately instead of panicking.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="gst_notice">Inspect GST Notice →</button>
+          </article>
+          <article class="guide-card">
+            <div>
+              <h3>WhatsApp Loan &amp; Task Scams</h3>
+              <p>Instantly flag advance processing fees, UPI deposit requests, OTP/KYC phishing, remote-app traps, fake urgency, and unrealistic guaranteed daily returns.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-sample="scam_message">Inspect Scam Message →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dharmendra's 4-Website Connected Ecosystem -->
+    <section class="section section-rule" id="ecosystem">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Connected Privacy &amp; Productivity Suite</p>
+          <h2>Part of Dharmendra's India + Global utility ecosystem.</h2>
+          <p>Four focused tools already trusted across documents, careers, billing, and reconciliation — built with speed, clarity, and honest pricing.</p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <a href="https://nuload.vercel.app" target="_blank" rel="noopener noreferrer" class="eco-card">
+            <div>
+              <div class="eco-tag">Documents • 0-Upload</div>
+              <h3>Nuload</h3>
+              <p>Compress PDFs to exact KB limits, resize passport &amp; exam photos, merge/split, convert bank statement PDFs to CSV, sign &amp; scrub metadata locally.</p>
+            </div>
+            <span class="eco-link">Open nuload.vercel.app ↗</span>
+          </a>
+
+          <a href="https://atspulse-ai.vercel.app" target="_blank" rel="noopener noreferrer" class="eco-card">
+            <div>
+              <div class="eco-tag">Career • India + Global</div>
+              <h3>ATSPulse AI</h3>
+              <p>10-second ATS resume score checker and job-match tailor built for Workday, Greenhouse, Naukri &amp; LinkedIn filters before you land the offer.</p>
+            </div>
+            <span class="eco-link">Open atspulse-ai.vercel.app ↗</span>
+          </a>
+
+          <a href="https://dd-billbook.vercel.app" target="_blank" rel="noopener noreferrer" class="eco-card">
+            <div>
+              <div class="eco-tag">Business • Hinglish</div>
+              <h3>DD BillBook</h3>
+              <p>Create 10-second GST bills, track udhaar khata, and send WhatsApp invoices for shops, clinics, coaching centers &amp; local businesses.</p>
+            </div>
+            <span class="eco-link">Open dd-billbook.vercel.app ↗</span>
+          </a>
+
+          <a href="https://rekonsheet.vercel.app" target="_blank" rel="noopener noreferrer" class="eco-card">
+            <div>
+              <div class="eco-tag">Finance • Accounting</div>
+              <h3>ReknSheet</h3>
+              <p>Smart reconciliation &amp; accounting sheets engineered for speed — match entries cleanly and spot discrepancies without manual spreadsheets.</p>
+            </div>
+            <span class="eco-link">Open rekonsheet.vercel.app ↗</span>
+          </a>
+        </div>
+
+        <div class="smart-eco-callout" style="margin-top:24px;background:var(--surface);padding:20px 24px">
+          <div>
+            <p class="eyebrow" style="margin-bottom:4px">Founder &amp; Architect</p>
+            <h3 style="margin:0 0 4px;font-size:18px;font-weight:700">Founded &amp; Built by Dharmendra</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);max-width:68ch">
+              Every tool in this suite — ClauseZero, Nuload, ATSPulse AI, DD BillBook, and ReknSheet — is built to solve real everyday friction with privacy-first architecture, honest pricing, and zero deceptive dark patterns.
+            </p>
+          </div>
+          <a href="/security.html" class="btn btn-secondary btn-sm">Read Privacy &amp; Security Pledge →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing (Dual Currency: India INR + Global USD) -->
+    <section class="section section-rule" id="pricing">
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow">Transparent Dual Pricing</p>
+          <h2>Core protection stays free forever.</h2>
+          <p>Fair purchasing-power pricing for India &amp; Global teams — zero dark patterns, zero surprise auto-debits.</p>
+        </div>
+
+        <div class="pricing-top-controls">
+          <div class="currency-toggle" role="group" aria-label="Select Currency">
+            <button type="button" data-currency-btn="INR" class="active">India (INR ₹)</button>
+            <button type="button" data-currency-btn="USD">Global (USD $)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <p class="price-name">Free Forever</p>
+              <p class="price-desc">Everything an individual or family needs</p>
+            </div>
+            <div>
+              <div class="price-amount" id="priceFree">₹0</div>
+              <div class="price-period">unlimited local browser scans • no login</div>
+            </div>
+            <ul class="price-list">
+              <li>Zero-upload PDF, DOCX, TXT &amp; paste analysis</li>
+              <li>Full Aadhaar, PAN, GSTIN, SSN, IBAN &amp; Card masking</li>
+              <li>40+ India + Global trap &amp; scam rules</li>
+              <li>English &amp; Hinglish explanations + reply drafts</li>
+              <li>Word-by-word Redline Revision Compare</li>
+              <li>Print/PDF report &amp; safe AI prompt pack</li>
+            </ul>
+            <a href="#studio" class="btn btn-secondary">Use Free Now</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <p class="price-name">Pro Guard (Early Access)</p>
+              <p class="price-desc">For freelancers, switchers &amp; frequent signers</p>
+            </div>
+            <div>
+              <div class="price-amount" id="pricePro">₹99</div>
+              <div class="price-period" id="priceProNote">per month • UPI / Card (early access)</div>
+            </div>
+            <ul class="price-list">
+              <li>Everything in Free Forever</li>
+              <li>Passphrase-encrypted local document vault</li>
+              <li>Custom saved redaction profiles &amp; playbooks</li>
+              <li>Bulk multi-page contract diff &amp; history</li>
+              <li>Priority updated India + Global legal rules</li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-open-waitlist="Pro Guard">Join Early Access</button>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <p class="price-name">CA / Agency / Legal Desk</p>
+              <p class="price-desc">For small firms auditing client docs privately</p>
+            </div>
+            <div>
+              <div class="price-amount" id="priceTeam">₹499</div>
+              <div class="price-period">per month • upcoming team edition</div>
+            </div>
+            <ul class="price-list">
+              <li>Custom client redaction policies &amp; watermarks</li>
+              <li>Branded client risk-summary PDF exports</li>
+              <li>Standardized GST, lease &amp; MSA checklists</li>
+              <li>Direct founder onboarding &amp; feature input</li>
+            </ul>
+            <button type="button" class="btn btn-secondary" data-open-waitlist="CA / Agency Desk">Request Early Access</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-rule" id="faq">
+      <div class="container">
+        <div class="section-header center">
+          <p class="eyebrow">Frequently Asked Questions</p>
+          <h2>Straight answers, zero fine-print tricks.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How can I verify that my document is truly never uploaded?</summary>
+            <div class="faq-answer">
+              Press <code>F12</code> (or right-click → Inspect) → open the <strong>Network</strong> tab → drop a file or run an audit in ClauseZero. You will see <strong>zero</strong> POST requests carrying your document text. Full step-by-step verification instructions live on our <a href="/security.html" style="color:var(--emerald);font-weight:600">Security Architecture page</a>.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Can I safely redact Aadhaar, PAN, SSN, and bank numbers before using ChatGPT or Claude?</summary>
+            <div class="faq-answer">
+              Yes. Paste your document into ClauseZero, click <strong>Redact PII Only</strong> (or open Tab 3: <em>Safe AI Prompt</em>), double-check the masked preview, and copy the scrubbed text. We strongly recommend entering your own name and company name in the "Custom Names" field for extra protection.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What happens when I drop a PDF or DOCX file?</summary>
+            <div class="faq-answer">
+              ClauseZero parses the text directly inside your browser RAM using client-side libraries (PDF.js / Mammoth). The binary file is never transmitted to any server. Note: scanned image PDFs have no embedded text layer, so copy/paste text manually or run local OCR first.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Is ClauseZero legal advice?</summary>
+            <div class="faq-answer">
+              No. ClauseZero provides structured, transparent educational risk checks and privacy redaction to help you spot common red flags and ask smarter questions before signing. It is not a law firm, CA practice, or substitute for licensed advice in high-stakes matters.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does ClauseZero guarantee 100% of every personal identifier is caught?</summary>
+            <div class="faq-answer">
+              No automated pattern detector in the world can guarantee 100% recall on unusual formatting, handwritten scans, or nicknames. Always visually review the <em>Redacted Safe Copy</em> tab before sharing any text externally, and use the Custom Names field to mask people and company names explicitly.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <img src="/favicon.svg" alt="ClauseZero" class="brand-mark" width="26" height="26" />
+            <span>ClauseZero</span>
+          </a>
+          <p>Zero-upload contract, offer, lease, insurance, tax notice &amp; scam analyzer. Built privately in browser RAM for India &amp; Global users.</p>
+          <p style="font-family:var(--font-mono);font-size:11.5px;color:var(--emerald)">0 bytes transmitted • DPDP / GDPR / CCPA aligned</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#studio">Contract &amp; Trap Analyzer</a></li>
+            <li><a href="#studio">PII Redaction Shield</a></li>
+            <li><a href="#playbooks">India + Global Guides</a></li>
+            <li><a href="#pricing">Dual Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>More by Dharmendra</h3>
+          <ul>
+            <li><a href="https://nuload.vercel.app" target="_blank" rel="noopener noreferrer">Nuload — Private PDF Studio</a></li>
+            <li><a href="https://atspulse-ai.vercel.app" target="_blank" rel="noopener noreferrer">ATSPulse AI — Resume Checker</a></li>
+            <li><a href="https://dd-billbook.vercel.app" target="_blank" rel="noopener noreferrer">DD BillBook — GST &amp; Udhaar</a></li>
+            <li><a href="https://rekonsheet.vercel.app" target="_blank" rel="noopener noreferrer">ReknSheet — Reconciliation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Trust &amp; Legal</h3>
+          <ul>
+            <li><a href="/privacy.html">Privacy Policy (DPDP / GDPR)</a></li>
+            <li><a href="/security.html">Security Architecture &amp; Proof</a></li>
+            <li><a href="/terms.html">Terms &amp; Disclaimer</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ClauseZero. Founded &amp; engineered by Dharmendra.</span>
+        <span>Educational risk tool — not legal, tax, or financial advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Early Access Modal (Honest — zero fake payment collection) -->
+  <div class="modal-backdrop" id="waitlistModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Early Access — <span id="modalPlanName">Pro Guard</span></h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCloseModal" aria-label="Close modal">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-secondary);margin:0 0 14px">
+        Core ClauseZero is <strong>100% free today</strong>. Paid Pro features are in early access — no card is charged here. Enter your email to reserve founder-pricing notification.
+      </p>
+      <form id="waitlistForm">
+        <div class="field-group">
+          <label for="waitlistEmail" class="field-label">Email Address</label>
+          <input type="email" id="waitlistEmail" class="field-input" required placeholder="you@example.com" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px">
+          <button type="submit" class="btn btn-primary">Notify Me at Launch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/samples.js"></script>
+  <script src="/js/redactor.js"></script>
+  <script src="/js/analyzer.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security Architecture &amp; Zero-Upload Proof — ClauseZero</title>
+  <meta name="description" content="Inspect ClauseZero's security architecture: browser-RAM execution, strict CSP headers, XSS prevention, Luhn PII redaction, DevTools zero-upload proof guide, and honest limitations." />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="canonical" href="https://clausezero.vercel.app/security.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="ClauseZero" class="brand-mark" width="30" height="30" />
+        <span>ClauseZero</span>
+        <span class="brand-sub">0-UPLOAD</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="/#studio">Analyzer</a>
+        <a href="/security.html" style="color:var(--emerald)">Security</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/#studio" class="btn btn-primary btn-sm">Open Analyzer</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-hero">
+      <p class="eyebrow">Verifiable Security Engineering</p>
+      <h1>Security Architecture &amp; Proof</h1>
+      <p class="doc-meta">Don't just trust our words — verify every claim directly inside your browser DevTools.</p>
+    </div>
+
+    <div class="doc-layout">
+      <aside class="doc-toc" aria-label="On this page">
+        <h2>Contents</h2>
+        <ul>
+          <li><a href="#pipeline">1. Local Data Pipeline</a></li>
+          <li><a href="#proof">2. Verify 0 Bytes Yourself</a></li>
+          <li><a href="#controls">3. Technical Security Controls</a></li>
+          <li><a href="#pii-shield">4. How PII Masking Works</a></li>
+          <li><a href="#limits">5. Honest Limitations</a></li>
+          <li><a href="#disclosure">6. Responsible Disclosure</a></li>
+        </ul>
+      </aside>
+
+      <article class="doc-prose">
+        <h2 id="pipeline">1. Local-First Execution Pipeline</h2>
+        <p>Every sensitive operation runs strictly inside your browser's JavaScript sandbox:</p>
+        <ol>
+          <li><strong>Ingestion:</strong> Drag-and-drop file bytes stay inside an in-memory <code>ArrayBuffer</code>.</li>
+          <li><strong>Parsing:</strong> TXT/MD/CSV use native <code>File.text()</code>. PDF/DOCX parse locally using PDF.js / Mammoth.js in browser memory.</li>
+          <li><strong>PII Redaction:</strong> Sensitive IDs, payment numbers, contact strings, URLs, and custom names are replaced with tokens (e.g. <code>[PAN_REDACTED]</code>, <code>[SSN_REDACTED]</code>).</li>
+          <li><strong>Risk Audit &amp; Diff:</strong> Deterministic pattern rules evaluate the masked text and generate structured reports, checklists, and negotiation drafts locally.</li>
+          <li><strong>Volatile Memory Wipe:</strong> Clicking <strong>Wipe Memory</strong> clears all variables, DOM inputs, generated drafts, and optional session API keys instantly.</li>
+        </ol>
+
+        <h2 id="proof">2. How to Verify "0 Bytes Uploaded" Yourself</h2>
+        <div class="callout-box">
+          <strong>30-Second Independent Audit:</strong><br />
+          1. Open ClauseZero on desktop Chrome, Edge, Firefox, or Brave.<br />
+          2. Press <code>F12</code> → select the <strong>Network</strong> tab → click the Clear icon (<code>⊘</code>).<br />
+          3. Paste confidential dummy text or drop a <code>.txt</code> file and click <strong>Run Zero-Upload Audit</strong>.<br />
+          4. Result: <strong>Zero outgoing POST/PUT requests.</strong> Your text never touches the network.<br />
+          5. Bonus test: turn off Wi-Fi after loading the page — the analyzer, redactor, diff checker, and reply drafter still work offline!
+        </div>
+
+        <h2 id="controls">3. Hardened Technical Security Controls</h2>
+        <ul>
+          <li><strong>Strict Security Headers (<code>vercel.json</code>):</strong> Configured with <code>Content-Security-Policy</code>, <code>X-Frame-Options: DENY</code> (clickjacking protection), <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code>, <code>Permissions-Policy</code> (disabling camera, mic, geolocation), and HSTS.</li>
+          <li><strong>XSS-Safe Rendering:</strong> All untrusted user input, file text, snippets, redaction previews, and redline diffs pass through strict HTML entity escaping (<code>escapeHtml</code>) before rendering — preventing malicious text inside a PDF/contract from executing scripts.</li>
+          <li><strong>File Size Guardrail:</strong> Client-side 12 MB ceiling protects browser tab stability against accidental huge-file freezes.</li>
+          <li><strong>Zero Trackers / Zero Ad Pixels:</strong> No third-party marketing scripts that could scrape clipboard content or page DOM.</li>
+          <li><strong>Zero Persistent Secrets:</strong> Optional BYOK API keys are read directly from a password input into runtime memory only and never written to <code>localStorage</code> or cookies.</li>
+        </ul>
+
+        <h2 id="pii-shield">4. How the Luhn + Regex PII Redaction Engine Works</h2>
+        <p>Patterns run in precision-ordered passes so narrower structured identifiers mask before broader numeric formats: Emails → URLs → GSTIN → PAN → IFSC → UPI IDs → IBAN → US SSN → Credit/Debit Cards (validated via real <strong>Luhn checksum</strong> to minimize false positives) → Aadhaar → Phone Numbers → Bank Account labels → PIN/ZIP codes → plus user-defined custom names/companies.</p>
+
+        <h2 id="limits">5. Honest Limitations (No Security Snake Oil)</h2>
+        <div class="callout-warn">
+          <strong>Please read carefully:</strong>
+          <ul style="margin:8px 0 0;padding-left:18px">
+            <li>Automated regex detection can miss unusual formatting, typos, split words, or nicknames. <strong>Always visually inspect the Redacted Safe Copy tab</strong> and enter names/companies in the Custom Names box before sharing externally.</li>
+            <li>Scanned image-only PDFs contain pixels rather than selectable text and require local OCR or manual pasting.</li>
+            <li>Deterministic clause rules highlight common real-world red flags; they cannot replace nuanced legal interpretation by a licensed attorney.</li>
+          </ul>
+        </div>
+
+        <h2 id="disclosure">6. Responsible Vulnerability Disclosure</h2>
+        <p>If you discover a security bug, CSP bypass, XSS issue, or false-negative PII leak pattern in ClauseZero, please report it responsibly to founder <strong>Dharmendra</strong> before public disclosure so it can be patched swiftly for everyone.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:0;padding-top:0">
+      <span>© 2026 ClauseZero. Founded &amp; engineered by Dharmendra.</span>
+      <div style="display:flex;gap:18px">
+        <a href="/">Home</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

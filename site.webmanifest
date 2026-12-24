@@ -1,0 +1,17 @@
+{
+  "name": "ClauseZero — Zero-Leak Private AI Document & Trap Analyzer",
+  "short_name": "ClauseZero",
+  "description": "Inspect contracts, job offers, rent leases, insurance policies, tax notices & scam messages 100% privately in your browser. Zero uploads. Automatic PII masking.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0F6B54",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
