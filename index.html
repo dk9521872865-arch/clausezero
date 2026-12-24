@@ -646,7 +646,7 @@
               <li>Bulk multi-page contract diff &amp; history</li>
               <li>Priority updated India + Global legal rules</li>
             </ul>
-            <button type="button" class="btn btn-primary" data-open-waitlist="Pro Guard">Join Early Access</button>
+            <button type="button" class="btn btn-primary" data-open-waitlist="Pro Guard" data-plan-id="pro_monthly">Pay With Razorpay</button>
           </div>
 
           <div class="price-card">
@@ -656,7 +656,7 @@
             </div>
             <div>
               <div class="price-amount" id="priceTeam">₹499</div>
-              <div class="price-period">per month • upcoming team edition</div>
+              <div class="price-period">per month • UPI / Card via Razorpay</div>
             </div>
             <ul class="price-list">
               <li>Custom client redaction policies &amp; watermarks</li>
@@ -664,8 +664,11 @@
               <li>Standardized GST, lease &amp; MSA checklists</li>
               <li>Direct founder onboarding &amp; feature input</li>
             </ul>
-            <button type="button" class="btn btn-secondary" data-open-waitlist="CA / Agency Desk">Request Early Access</button>
+            <button type="button" class="btn btn-secondary" data-open-waitlist="CA / Agency / Legal Desk" data-plan-id="team_desk">Upgrade Desk</button>
           </div>
+        </div>
+        <div style="text-align:center;margin-top:18px">
+          <button type="button" class="btn btn-ghost btn-sm" data-open-waitlist="7-Day Deep Pass" data-plan-id="deep_pass">Need just one review? Try the 7-Day Deep Pass (₹49 / $5 one-time) →</button>
         </div>
       </div>
     </section>
@@ -753,6 +756,7 @@
             <li><a href="/privacy.html">Privacy Policy (DPDP / GDPR)</a></li>
             <li><a href="/security.html">Security Architecture &amp; Proof</a></li>
             <li><a href="/terms.html">Terms &amp; Disclaimer</a></li>
+            <li><a href="/admin.html">Founder Admin Portal</a></li>
             <li><a href="/sitemap.xml">XML Sitemap</a></li>
           </ul>
         </div>
@@ -765,23 +769,32 @@
     </div>
   </footer>
 
-  <!-- Early Access Modal (Honest — zero fake payment collection) -->
+  <!-- Razorpay Checkout Modal (Server-Verified Orders + Honest Unconfigured Fallback) -->
   <div class="modal-backdrop" id="waitlistModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modalTitle">Early Access — <span id="modalPlanName">Pro Guard</span></h3>
+        <h3 id="modalTitle">Checkout — <span id="modalPlanName">Pro Guard</span></h3>
         <button type="button" class="btn btn-ghost btn-sm" id="btnCloseModal" aria-label="Close modal">✕</button>
       </div>
-      <p style="font-size:13.5px;color:var(--ink-secondary);margin:0 0 14px">
-        Core ClauseZero is <strong>100% free today</strong>. Paid Pro features are in early access — no card is charged here. Enter your email to reserve founder-pricing notification.
+      <p style="font-size:13.5px;color:var(--ink-secondary);margin:0 0 12px" id="checkoutSubtext">
+        Secured via <strong>Razorpay</strong> (UPI, Cards, Netbanking). Orders and signatures are verified server-side with HMAC-SHA256.
       </p>
+      <div id="checkoutStatusBox" class="callout-warn" style="display:none;margin:0 0 12px;padding:10px 12px;font-size:12.5px"></div>
       <form id="waitlistForm">
         <div class="field-group">
-          <label for="waitlistEmail" class="field-label">Email Address</label>
+          <label for="checkoutCurrency" class="field-label">Billing Currency</label>
+          <select id="checkoutCurrency" class="field-select">
+            <option value="INR">India — INR (₹) via UPI / Cards</option>
+            <option value="USD">Global — USD ($) International Card</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="waitlistEmail" class="field-label">Receipt Email Address</label>
           <input type="email" id="waitlistEmail" class="field-input" required placeholder="you@example.com" />
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px">
-          <button type="submit" class="btn btn-primary">Notify Me at Launch</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)" id="checkoutAmountLabel">₹99</span>
+          <button type="submit" class="btn btn-primary" id="btnProceedRazorpay">Continue to Razorpay</button>
         </div>
       </form>
     </div>

@@ -159,6 +159,12 @@
 
     renderResults();
     syncAiPromptPack();
+    if (result && result.docTypeKey) {
+      trackAnon(`scan_${result.docTypeKey}`);
+    }
+    if (redaction && redaction.total > 0) {
+      trackAnon("redact_pii");
+    }
 
     const anchor = $("resultsArea");
     if (anchor) {
@@ -580,17 +586,140 @@
     }
   }
 
-  function openModal(planName) {
+  const PLAN_DISPLAY = {
+    deep_pass: { INR: "₹49 one-time", USD: "$5 one-time" },
+    pro_monthly: { INR: "₹99 / month", USD: "$9 / month" },
+    pro_yearly: { INR: "₹799 / year", USD: "$79 / year" },
+    team_desk: { INR: "₹499 / month", USD: "$29 / month" }
+  };
+
+  let activePlanId = "pro_monthly";
+
+  function trackAnon(eventName) {
+    try {
+      const region = state.currency === "USD" ? "GLOBAL" : "IN";
+      fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event: eventName, region }),
+        keepalive: true
+      }).catch(() => {});
+    } catch {}
+  }
+
+  function updateCheckoutAmount() {
+    const curr = ($("checkoutCurrency") && $("checkoutCurrency").value) || state.currency;
+    const label = (PLAN_DISPLAY[activePlanId] && PLAN_DISPLAY[activePlanId][curr]) || "";
+    if ($("checkoutAmountLabel")) $("checkoutAmountLabel").textContent = label;
+  }
+
+  function openModal(planName, planId) {
     const m = $("waitlistModal");
     if (!m) return;
+    activePlanId = planId || "pro_monthly";
     $("modalPlanName").textContent = planName || "Pro Guard";
+    if ($("checkoutCurrency")) $("checkoutCurrency").value = state.currency;
+    if ($("checkoutStatusBox")) {
+      $("checkoutStatusBox").style.display = "none";
+      $("checkoutStatusBox").textContent = "";
+    }
+    updateCheckoutAmount();
     m.classList.add("open");
+    trackAnon("checkout_open");
     $("waitlistEmail").focus();
   }
 
   function closeModal() {
     const m = $("waitlistModal");
     if (m) m.classList.remove("open");
+  }
+
+  async function handleRazorpayCheckout(e) {
+    e.preventDefault();
+    const email = ($("waitlistEmail").value || "").trim();
+    const currency = ($("checkoutCurrency") && $("checkoutCurrency").value) || state.currency;
+    const statusBox = $("checkoutStatusBox");
+    const submitBtn = $("btnProceedRazorpay");
+    if (!email) return;
+
+    const showStatus = (msg) => {
+      if (!statusBox) return;
+      statusBox.style.display = "block";
+      statusBox.textContent = msg;
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Creating Order…";
+
+    try {
+      const orderRes = await fetch("/api/razorpay-create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planId: activePlanId, currency, email })
+      });
+      const orderData = await orderRes.json().catch(() => ({}));
+
+      if (!orderRes.ok) {
+        if (orderRes.status === 503 || orderRes.status === 404 || orderRes.status === 501) {
+          showStatus(
+            "Razorpay live keys are not added on Vercel yet (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET). No card was charged. Founder Dharmendra can enable live UPI/Card checkout in 2 minutes by adding those keys in Vercel Env Vars."
+          );
+          return;
+        }
+        throw new Error(orderData.error || "Could not create Razorpay order.");
+      }
+
+      await loadScriptOnce("https://checkout.razorpay.com/v1/checkout.js");
+      if (typeof window.Razorpay !== "function") {
+        throw new Error("Razorpay Checkout script failed to load.");
+      }
+
+      const rzp = new window.Razorpay({
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: "ClauseZero",
+        description: orderData.plan.name,
+        order_id: orderData.orderId,
+        prefill: { email },
+        theme: { color: "#0F6B54" },
+        handler: async function (response) {
+          try {
+            const verifyRes = await fetch("/api/razorpay-verify-payment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                planId: activePlanId,
+                currency,
+                email
+              })
+            });
+            const verifyData = await verifyRes.json().catch(() => ({}));
+            if (!verifyRes.ok || !verifyData.verified) {
+              throw new Error(verifyData.error || "Payment verification failed.");
+            }
+            closeModal();
+            showToast(`Payment verified! ID: ${verifyData.paymentId} • Thank you!`);
+          } catch (vErr) {
+            showStatus(`Verification alert: ${vErr.message}`);
+          }
+        }
+      });
+
+      rzp.on("payment.failed", function (resp) {
+        showStatus(`Payment failed: ${(resp.error && resp.error.description) || "Cancelled or declined."}`);
+      });
+
+      rzp.open();
+    } catch (err) {
+      showStatus(err.message || "Could not launch Razorpay checkout.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Continue to Razorpay";
+    }
   }
 
   function init() {
@@ -710,23 +839,18 @@
     });
     $("btnRunByok")?.addEventListener("click", runByokAi);
 
-    // Waitlist modal
+    // Razorpay Checkout modal
     document.querySelectorAll("[data-open-waitlist]").forEach((btn) => {
-      btn.addEventListener("click", () => openModal(btn.getAttribute("data-open-waitlist")));
+      btn.addEventListener("click", () =>
+        openModal(btn.getAttribute("data-open-waitlist"), btn.getAttribute("data-plan-id"))
+      );
     });
+    $("checkoutCurrency")?.addEventListener("change", updateCheckoutAmount);
     $("btnCloseModal")?.addEventListener("click", closeModal);
     $("waitlistModal")?.addEventListener("click", (e) => {
       if (e.target === $("waitlistModal")) closeModal();
     });
-    $("waitlistForm")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = ($("waitlistEmail").value || "").trim();
-      const plan = $("modalPlanName").textContent;
-      if (!email) return;
-      closeModal();
-      $("waitlistEmail").value = "";
-      showToast(`Noted locally for ${plan} early access (no data sent to any server, no card charged).`);
-    });
+    $("waitlistForm")?.addEventListener("submit", handleRazorpayCheckout);
 
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
@@ -740,6 +864,7 @@
     updateCurrencyUI();
     updateIntegrityMeter();
     renderResults();
+    trackAnon("page_view");
   }
 
   document.addEventListener("DOMContentLoaded", init);
