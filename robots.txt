@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://clausezero.vercel.app/sitemap.xml
+Sitemap: https://clausezero-in.vercel.app/sitemap.xml

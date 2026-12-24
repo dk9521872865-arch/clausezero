@@ -19,7 +19,7 @@ After importing the GitHub repo in Vercel, add these under **Project Settings â†
 4. `KV_REST_API_URL` & `KV_REST_API_TOKEN` (free Upstash Redis / Vercel KV for permanent ledger persistence)
 
 ## Google Search Console Checklist
-1. Verify canonical URL (`https://clausezero.vercel.app`) matches your live Vercel domain across HTML files, `robots.txt`, and `sitemap.xml`.
+1. Verify canonical URL (`https://clausezero-in.vercel.app`) matches your live Vercel domain across HTML files, `robots.txt`, and `sitemap.xml`.
 2. Submit `/sitemap.xml` in Google Search Console (`/admin.html` and `/api/` are blocked via `robots.txt` + `noindex`).
 3. Cross-link from **Nuload**, **ATSPulse AI**, **DD BillBook**, and **ReknSheet**.
 
