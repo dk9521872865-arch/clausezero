@@ -1,7 +1,7 @@
 # ClauseZero — Zero-Leak Private AI Document & Trap Analyzer
 
 **Founder:** Dharmendra  
-Ecosystem: [Nuload](https://nuload.vercel.app) • [ATSPulse AI](https://atspulse-ai.vercel.app) • [DD BillBook](https://dd-billbook.vercel.app) • [ReknSheet](https://rekonsheet.vercel.app)
+Ecosystem: [Nuload](https://nuload.vercel.app) • [ATSPulse AI](https://atspulse-ai.vercel.app) • [DD BillBook](https://dd-billbook.vercel.app) • [RekonSheet](https://rekonsheet.vercel.app)
 
 ## Features Ready Out of the Box
 - **Zero-Upload Local Inspection:** Parses `.pdf`, `.docx`, `.txt`, `.md`, `.csv` or pasted text strictly in browser RAM.
@@ -21,6 +21,6 @@ After importing the GitHub repo in Vercel, add these under **Project Settings �
 ## Google Search Console Checklist
 1. Verify canonical URL (`https://clausezero-in.vercel.app`) matches your live Vercel domain across HTML files, `robots.txt`, and `sitemap.xml`.
 2. Submit `/sitemap.xml` in Google Search Console (`/admin.html` and `/api/` are blocked via `robots.txt` + `noindex`).
-3. Cross-link from **Nuload**, **ATSPulse AI**, **DD BillBook**, and **ReknSheet**.
+3. Cross-link from **Nuload**, **ATSPulse AI**, **DD BillBook**, and **RekonSheet**.
 
 See [EARNING_PLAN.md](./EARNING_PLAN.md) for the full dual-currency monetization & ₹1L+/month roadmap.

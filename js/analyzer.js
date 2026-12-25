@@ -30,8 +30,8 @@
         "irs notice", "cp2000", "deficiency notice", "legal notice", "summons"
       ],
       eco: {
-        title: "Reconcile invoices & GST sheets faster with ReknSheet & DD BillBook",
-        cta: "Try ReknSheet",
+        title: "Convert bank statement PDFs to Excel, QuickBooks, Xero or Tally XML with RekonSheet",
+        cta: "Open RekonSheet",
         url: "https://rekonsheet.vercel.app"
       }
     },
